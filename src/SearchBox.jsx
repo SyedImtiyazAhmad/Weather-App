@@ -5,8 +5,8 @@ import {useState} from "react";
 export default function SearchBox({updateInfo}){
     let [city,setCity]=useState("");
     let [error,setError]=useState(false);
-    const API_URL="https://api.openweathermap.org/data/2.5/weather";
-    const API_KEY="a45677a8216c9ffc615e4674c45c0021";
+    const API_URL=process.env.API_URL;
+    const API_KEY=process.env.API_KEY;
     let getWeatherInfo=async()=>{
         try{
             let response=await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
